@@ -1,0 +1,24 @@
+<svg viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg">
+  <!-- Navy Blue figures on the left -->
+  <circle cx="180" cy="220" r="60" fill="#001F5C"/>
+  <circle cx="130" cy="450" r="70" fill="#001F5C"/>
+  
+  <!-- Orange figures -->
+  <circle cx="340" cy="180" r="65" fill="#E67E22"/>
+  <circle cx="520" cy="220" r="60" fill="#001F5C"/>
+  <circle cx="500" cy="450" r="70" fill="#E67E22"/>
+  
+  <!-- Connecting curves (navy blue) -->
+  <path d="M 240 280 Q 350 200 450 300" stroke="#001F5C" stroke-width="35" fill="none" stroke-linecap="round"/>
+  <path d="M 180 350 Q 280 400 400 380" stroke="#001F5C" stroke-width="35" fill="none" stroke-linecap="round"/>
+  
+  <!-- Connecting curves (orange) -->
+  <path d="M 280 240 Q 350 150 420 260" stroke="#E67E22" stroke-width="35" fill="none" stroke-linecap="round"/>
+  <path d="M 350 320 Q 420 380 500 350" stroke="#E67E22" stroke-width="35" fill="none" stroke-linecap="round"/>
+  
+  <!-- Large "J" text -->
+  <text x="350" y="480" font-size="140" font-weight="bold" fill="#E67E22" font-family="Arial, sans-serif">J</text>
+  
+  <!-- "ANSETU" text -->
+  <text x="480" y="480" font-size="100" font-weight="bold" fill="#E67E22" font-family="Arial, sans-serif">ANSETU</text>
+</svg>
