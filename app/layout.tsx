@@ -1,21 +1,71 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import AdminLayout from "./components/AdminLayout";
+import { roboto, poppins } from "./lib/theme";
+import { APP_CONFIG } from "./lib/constants";
+import Providers from "./providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+// Metadata for SEO and PWA
 export const metadata: Metadata = {
-  title: "Jan Setu Admin Panel",
-  description: "Admin dashboard for Jan Setu Platform",
+  title: {
+    default: APP_CONFIG.name,
+    template: `%s | ${APP_CONFIG.name}`,
+  },
+  description: APP_CONFIG.description,
+  keywords: [
+    'emergency management',
+    'admin dashboard',
+    'JAN platform',
+    'emergency response',
+    'grievance management',
+    'disaster management',
+  ],
+  authors: [{ name: 'JAN Team' }],
+  creator: 'JAN Platform',
+  publisher: 'JAN Platform',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: '/',
+    title: APP_CONFIG.name,
+    description: APP_CONFIG.description,
+    siteName: APP_CONFIG.name,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: APP_CONFIG.name,
+    description: APP_CONFIG.description,
+  },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon-16x16.png',
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/manifest.json',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#1976d2' },
+    { media: '(prefers-color-scheme: dark)', color: '#1e1e1e' },
+  ],
 };
 
 export default function RootLayout({
@@ -24,13 +74,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${roboto.className} ${poppins.className} antialiased`}
+        suppressHydrationWarning
       >
-        <AdminLayout>
-          {children}
-        </AdminLayout>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
